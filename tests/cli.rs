@@ -38,7 +38,7 @@ fn dies_bad_bytes() -> Result<()> {
     let bad = random_string();
     let expected = format!(
         "invalid value '{bad}' for \
-        '--bytes <BYTES>': invalid digit found in string"
+        '--bytes <BYTES>': '{bad}' is not a valid number"
     );
 
     Command::cargo_bin(PRG)?
@@ -56,7 +56,7 @@ fn dies_bad_lines() -> Result<()> {
     let bad = random_string();
     let expected = format!(
         "error: invalid value '{bad}' for \
-        '--lines <LINES>': invalid digit found in string"
+        '--lines <LINES>': '{bad}' is not a valid number"
     );
     Command::cargo_bin(PRG)?
         .args(["-n", &bad, EMPTY])
